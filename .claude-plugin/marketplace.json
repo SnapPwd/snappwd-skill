@@ -1,0 +1,17 @@
+{
+  "name": "snappwd",
+  "owner": {
+    "name": "SnapPwd",
+    "url": "https://www.snappwd.io"
+  },
+  "description": "SnapPwd plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "snappwd",
+      "source": "./",
+      "description": "Share secrets, API keys, credentials, and sensitive files through SnapPwd self-destructing, end-to-end encrypted links. Bundles the snappwd-share skill and the SnapPwd MCP server.",
+      "category": "security",
+      "homepage": "https://www.snappwd.io"
+    }
+  ]
+}
