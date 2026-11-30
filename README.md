@@ -16,6 +16,17 @@ Helps AI assistants and their users securely share secrets, API keys, credential
 
 ## Installation
 
+### Install as a Claude Code plugin
+
+This repository is also a Claude Code plugin marketplace. In Claude Code, run:
+
+```
+/plugin marketplace add SnapPwd/snappwd-skill
+/plugin install snappwd@snappwd
+```
+
+This installs the `snappwd-share` skill (available as `/snappwd:snappwd-share`) and the SnapPwd MCP server, which runs `npx -y @snappwd/cli@^1.4.0 mcp` locally and needs Node.js. From a terminal, the equivalent commands are `claude plugin marketplace add SnapPwd/snappwd-skill` and `claude plugin install snappwd@snappwd`.
+
 ### Skills CLI
 
 Use the [Skills CLI](https://github.com/vercel-labs/skills) to select your agent and install the skill:
@@ -81,6 +92,9 @@ See the [CLI documentation](https://www.snappwd.io/docs/cli) for every command a
 snappwd-skill/
 ├── README.md                   # This file (repo documentation)
 ├── LICENSE                     # MIT License
+├── .claude-plugin/
+│   ├── marketplace.json        # Claude Code marketplace (lists the snappwd plugin)
+│   └── plugin.json             # Claude Code plugin manifest (skill + MCP server)
 └── skill/                      # Portable skill package
     ├── SKILL.md                # Main skill instructions
     ├── scripts/

@@ -1,0 +1,20 @@
+{
+  "name": "snappwd",
+  "version": "0.1.0",
+  "description": "Share secrets, API keys, credentials, and sensitive files through SnapPwd self-destructing, end-to-end encrypted links. Bundles the snappwd-share skill and the SnapPwd MCP server.",
+  "author": {
+    "name": "SnapPwd",
+    "url": "https://www.snappwd.io"
+  },
+  "homepage": "https://www.snappwd.io",
+  "repository": "https://github.com/SnapPwd/snappwd-skill",
+  "license": "MIT",
+  "keywords": ["secrets", "credentials", "secret-sharing", "one-time-link", "encryption", "mcp"],
+  "skills": "./skill",
+  "mcpServers": {
+    "snappwd": {
+      "command": "npx",
+      "args": ["-y", "@snappwd/cli@^1.4.0", "mcp"]
+    }
+  }
+}
