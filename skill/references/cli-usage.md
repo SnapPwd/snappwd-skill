@@ -43,6 +43,22 @@ snappwd put-file ./config/credentials.json
 snappwd get "https://snappwd.io/g/abc123...#key..."
 ```
 
+Text secrets are printed to stdout. Retrieval is one-time: a second `get` fails with a 404.
+
+### Write a Secret Into a `.env` File
+
+Requires CLI 1.5.0 or later. Writes a text secret into a dotenv file as `NAME=value` and prints only the path, never the value:
+
+```bash
+snappwd get "https://snappwd.io/g/abc123...#key..." --dotenv ./.env --var API_TOKEN
+# Added API_TOKEN in /home/me/app/.env
+```
+
+- An existing `API_TOKEN=` or `export API_TOKEN=` line is replaced; otherwise a line is appended. Other lines are kept.
+- A new file is created with mode 600; an existing file keeps its mode.
+- The variable name and the file are checked before the link is opened, so a mistake does not burn it.
+- Works for text links only. For file links, use `--output <path>`.
+
 ### Peek at Secret Metadata
 
 View metadata without destroying the secret:
@@ -56,7 +72,9 @@ snappwd peek "https://snappwd.io/g/abc123...#key..."
 | Flag | Description |
 |------|-------------|
 | `--api-url <url>` | Use a custom SnapPwd service instance |
-| `--ttl <seconds>` | Set time-to-live for the secret |
+| `-e, --expiration <seconds>` | `put` / `put-file`: seconds until an unopened link expires |
+| `-o, --output <path>` | `get`: where to save a file link |
+| `--dotenv <path>`, `--var <NAME>` | `get`: write a text secret into a dotenv file instead of printing it |
 | `--help` | Show help |
 
 ## Environment Variables
