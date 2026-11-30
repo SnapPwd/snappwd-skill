@@ -1,6 +1,6 @@
 ---
 name: snappwd-share
-description: Securely share secrets, API keys, credentials, and sensitive files via SnapPwd self-destructing, end-to-end encrypted links. Use when a user asks to share a password, token, credential, .env file, private key, or other sensitive data securely in chat, email, or another messaging context.
+description: Securely share secrets, API keys, credentials, and sensitive files via SnapPwd self-destructing, end-to-end encrypted links. Use when a user asks to share a password, token, credential, .env file, private key, or other sensitive data securely in chat, email, or another messaging context, or when you need a credential from the user (for example an API token to put in a .env file) and should receive it as a SnapPwd link instead of pasted plaintext.
 ---
 
 # SnapPwd Secure Secret Sharing
@@ -16,6 +16,7 @@ Use the web workflow when shell access or the SnapPwd CLI is unavailable. Use th
 - User mentions they need to send sensitive data to someone
 - User is troubleshooting and needs to share configuration details with secrets
 - User asks about secure ways to share credentials or files
+- You need a credential from the user to install, for example an API token for a server's `.env` file (see [Receive a Credential From the User](#receive-a-credential-from-the-user))
 
 ## Quick Start
 
@@ -55,6 +56,27 @@ snappwd put-file ~/.ssh/id_rsa
 
 # Output: https://snappwd.io/g/abc123...#encryption-key...
 ```
+
+## Receive a Credential From the User
+
+When a task needs a password, API token or key from the user, do not ask them to paste it into the chat. Pasted values stay in the conversation and in your context.
+
+1. Ask the user for a SnapPwd link instead. They can create one at https://snappwd.io, or with `snappwd put` in their own terminal.
+2. Write the value straight into the target dotenv file without printing it (SnapPwd CLI 1.5.0 or later):
+
+   ```bash
+   npx -y @snappwd/cli@latest get "<link>" --dotenv /path/to/.env --var API_TOKEN
+   # Output: Added API_TOKEN in /path/to/.env
+   ```
+
+   Run it on the machine that needs the value, for example over SSH on the server. An existing `API_TOKEN=` (or `export API_TOKEN=`) line is replaced; otherwise one is added. A new file is created with mode 600.
+3. Never run a plain `snappwd get` on a credential link: it prints the plaintext into your context.
+4. Afterwards, do not `cat` the file, `grep` for the variable, or print the environment. Confirm by the CLI's output line only.
+5. If `get` fails with a 404, the link was already opened or has expired. Tell the user; if they did not open it themselves, suggest revoking the credential and sending a new link.
+
+If you use SnapPwd through its MCP server (`npx -y @snappwd/cli mcp`), call `get_secret` with `env_file` and `env_key` instead; the result then contains only the path.
+
+This keeps the value out of the conversation, not off the machine: anything that later reads the file can see it.
 
 ## What Can Be Shared
 
@@ -106,7 +128,7 @@ When users need to share credentials for agent configuration, service access, or
 
 1. Help the user create a SnapPwd link using the web interface or available CLI.
 2. Return the complete link, including the fragment after `#`, for the user to share with the intended recipient.
-3. Do not open or fetch a newly created link to verify it: retrieval consumes the one-time secret. Retrieve a supplied link only when the user asks you to act as its recipient.
+3. Do not open or fetch a newly created link to verify it: retrieval consumes the one-time secret. Retrieve a supplied link only when the user asks you to act as its recipient, and for a credential use `--dotenv` as described in [Receive a Credential From the User](#receive-a-credential-from-the-user).
 4. Treat the full link as sensitive because it contains the decryption key. Avoid echoing plaintext secrets in responses or logs; the link can still remain in chat history after the secret is consumed.
 
 Creating a link does not authorize sending it to someone through email, chat, or another external tool. Follow the user's requested destination and your host's permissions.
