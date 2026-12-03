@@ -25,7 +25,9 @@ This repository is also a Claude Code plugin marketplace. In Claude Code, run:
 /plugin install snappwd@snappwd
 ```
 
-This installs the `snappwd-share` skill (available as `/snappwd:snappwd-share`) and the SnapPwd MCP server, which runs `npx -y @snappwd/cli@^1.4.0 mcp` locally and needs Node.js. From a terminal, the equivalent commands are `claude plugin marketplace add SnapPwd/snappwd-skill` and `claude plugin install snappwd@snappwd`.
+This installs the `snappwd-share` skill (available as `/snappwd:snappwd-share`) and the SnapPwd MCP server, which runs `npx -y @snappwd/cli@1.5.0 mcp` locally and needs Node.js. From a terminal, the equivalent commands are `claude plugin marketplace add SnapPwd/snappwd-skill` and `claude plugin install snappwd@snappwd`.
+
+What the plugin runs and connects to: on first use, `npx` downloads the [`@snappwd/cli`](https://www.npmjs.com/package/@snappwd/cli) package from the npm registry and starts it as a local MCP server. That server sends requests to the SnapPwd API at `https://api.snappwd.io/v1`, or to the server set with `SNAPPWD_API_URL` for a self-hosted instance. The plugin pins an exact CLI version, so each new CLI release reaches plugin users only after a plugin version bump.
 
 ### Skills CLI
 
